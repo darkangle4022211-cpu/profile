@@ -1913,13 +1913,22 @@ noscript .noscript-banner {
   right: clamp(1rem, 2.5vw, 2rem);
   bottom: clamp(1rem, 2.5vw, 2rem);
   z-index: 950;
-  transition: opacity 280ms var(--ease), transform 280ms var(--ease);
+  transition: opacity 280ms var(--ease);
 }
 
 body.loading-locked .aura-chat-root {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transform: translate3d(0, 12px, 0);
+}
+
+body.chat-sheet-open {
+  overflow: hidden;
+  touch-action: none;
+}
+
+.label-mobile {
+  display: none;
 }
 
 .aura-chat-launcher {
@@ -1927,6 +1936,8 @@ body.loading-locked .aura-chat-root {
   display: inline-flex;
   align-items: center;
   gap: 0.85rem;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   background: linear-gradient(135deg, #101015 0%, #070709 100%);
   color: var(--text);
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -2416,14 +2427,98 @@ body.loading-locked .aura-chat-root {
 }
 
 @media (max-width: 640px) {
+  .label-desktop {
+    display: none;
+  }
+
+  .label-mobile {
+    display: inline;
+  }
+
+  .aura-chat-root {
+    right: max(0.75rem, env(safe-area-inset-right, 0.75rem));
+    bottom: max(0.85rem, env(safe-area-inset-bottom, 0.85rem));
+  }
+
+  .aura-chat-launcher {
+    gap: 0.52rem;
+    padding: 0.44rem 0.52rem 0.44rem 0.48rem;
+  }
+
+  .chat-launcher-seal {
+    width: 30px;
+    height: 30px;
+  }
+
+  .chat-launcher-monogram {
+    font-size: 0.82rem;
+  }
+
+  .chat-launcher-kicker {
+    font-size: 0.48rem;
+    letter-spacing: 0.12em;
+  }
+
+  .chat-launcher-label {
+    font-size: 0.94rem;
+  }
+
+  .chat-launcher-arrow {
+    width: 24px;
+    height: 24px;
+  }
+
   .aura-chat-panel {
     inset: 0;
+    right: 0;
+    bottom: 0;
     width: 100%;
+    height: 100vh;
     height: 100dvh;
+    max-height: 100vh;
     max-height: 100dvh;
     border-radius: 0;
     border-left: none;
     border-right: none;
     border-bottom: none;
+    z-index: 980;
+  }
+
+  .aura-chat-header {
+    padding: max(0.72rem, env(safe-area-inset-top, 0.72rem)) 0.85rem 0.72rem;
+  }
+
+  .chat-header-title {
+    font-size: 1rem;
+  }
+
+  .aura-chat-messages {
+    padding: 0.75rem 0.85rem;
+  }
+
+  .aura-chat-prompts {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    white-space: nowrap;
+    padding: 0 0.85rem 0.55rem;
+  }
+
+  .aura-chat-prompts::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chat-prompt-chip {
+    flex-shrink: 0;
+    touch-action: manipulation;
+  }
+
+  .aura-chat-cta-bar {
+    padding: 0.48rem 0.85rem;
+  }
+
+  .aura-chat-input {
+    font-size: 16px;
   }
 }

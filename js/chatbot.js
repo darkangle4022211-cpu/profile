@@ -414,9 +414,27 @@
     inputEl.style.overflowY = inputEl.scrollHeight > 104 ? "auto" : "hidden";
   }
 
+  function isMobileViewport() {
+    return window.innerWidth <= 640;
+  }
+
+  function syncMobileViewport() {
+    if (panelEl.hidden || !isMobileViewport() || !window.visualViewport) {
+      panelEl.style.height = "";
+      panelEl.style.top = "";
+      return;
+    }
+    const vv = window.visualViewport;
+    panelEl.style.height = `${Math.round(vv.height)}px`;
+    panelEl.style.top = `${Math.round(vv.offsetTop)}px`;
+    scrollMessagesToBottom();
+  }
+
   function openPanel() {
     panelEl.hidden = false;
     toggleBtn.setAttribute("aria-expanded", "true");
+    document.body.classList.toggle("chat-sheet-open", isMobileViewport());
+    syncMobileViewport();
     scrollMessagesToBottom();
     requestAnimationFrame(() => inputEl.focus());
   }
@@ -424,8 +442,22 @@
   function closePanel() {
     panelEl.hidden = true;
     toggleBtn.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("chat-sheet-open");
+    panelEl.style.height = "";
+    panelEl.style.top = "";
     toggleBtn.focus();
   }
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", syncMobileViewport, { passive: true });
+    window.visualViewport.addEventListener("scroll", syncMobileViewport, { passive: true });
+  }
+  window.addEventListener("resize", () => {
+    if (!panelEl.hidden) {
+      document.body.classList.toggle("chat-sheet-open", isMobileViewport());
+      syncMobileViewport();
+    }
+  }, { passive: true });
 
   toggleBtn.addEventListener("click", () => {
     if (panelEl.hidden) openPanel();

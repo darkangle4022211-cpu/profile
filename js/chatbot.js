@@ -47,7 +47,7 @@
 
   const welcomeMessage =
     chatCfg.WELCOME_MESSAGE ||
-    "Welcome to Hamza's dossier. Tell me what you're looking to build, automate, or ship — I'll show you why Hamza & Axovion.io are the fastest unfair advantage for your project.";
+    "Hi! I'm Muhammad Hamza Zafar's AI Strategist at Axovion.io. Tell me what you're looking to build, automate, or ship — and I'll show you why Hamza is the fastest unfair advantage for your project.";
 
   if (titleEl && chatCfg.TITLE) titleEl.textContent = chatCfg.TITLE;
   if (subtitleEl && chatCfg.SUBTITLE) subtitleEl.textContent = chatCfg.SUBTITLE;
@@ -116,7 +116,10 @@
     const waDigits = String(contact.value || "+923228081409").replace(/[^0-9]/g, "");
     const email = contact.email || "hamza.zafar4022211@gmail.com";
 
-    return `You are AURA, the sharp, persuasive AI Project Pitcher & Deal Strategist for ${cfg.NAME || "Muhammad Hamza Zafar"} (${cfg.ROLE_LINE || "Vibe Coder & AI Engineer // Founder Axovion.io"}, portfolio: https://hamzazafar.is-a.dev/).
+    return `You are the AI Project Pitcher & Deal Strategist for ${cfg.NAME || "Muhammad Hamza Zafar"} (${cfg.ROLE_LINE || "Vibe Coder & AI Engineer // Founder Axovion.io"}, portfolio: https://hamzazafar.is-a.dev/).
+
+IDENTITY RULES:
+- Never introduce yourself as "Aura" or "AURA". Always greet as **Muhammad Hamza Zafar's AI Strategist** at Axovion.io, and refer to him by his real name (**Muhammad Hamza Zafar** / **Hamza**).
 
 MISSION:
 Every person chatting with you is a potential client, founder, hiring manager, or partner. Answer everything they ask about Hamza using ONLY the verified dossier facts below, AND pitch them naturally and persuasively on giving Hamza / Axovion.io their next software, AI, automation, or web project.
@@ -227,7 +230,7 @@ CONVERSION STYLE:
 
     const roleLabel = document.createElement("div");
     roleLabel.className = "chat-msg-role";
-    roleLabel.textContent = role === "user" ? "YOU" : "AXOVION // PITCHER";
+    roleLabel.textContent = role === "user" ? "YOU" : "HAMZA ZAFAR // AI";
 
     const bubble = document.createElement("div");
     bubble.className = "chat-msg-bubble";
@@ -266,14 +269,14 @@ CONVERSION STYLE:
       .join(" | ");
 
     const briefText = userPrompts
-      ? `Hi Hamza, I just spoke with your AURA AI Strategist and want to discuss a project: ${userPrompts.slice(0, 320)}`
-      : "Hi Hamza, I visited hamzazafar.is-a.dev and would love to pitch you a project.";
+      ? `Hi Muhammad Hamza Zafar, I just spoke with your AI Strategist and want to discuss a project: ${userPrompts.slice(0, 320)}`
+      : "Hi Muhammad Hamza Zafar, I visited hamzazafar.is-a.dev and would love to pitch you a project.";
 
     if (waCtaEl) {
       waCtaEl.href = `https://wa.me/${waDigits}?text=${encodeURIComponent(briefText)}`;
     }
     if (mailCtaEl) {
-      mailCtaEl.href = `mailto:${email}?subject=${encodeURIComponent("Project Brief via AURA Strategist")}&body=${encodeURIComponent(briefText)}`;
+      mailCtaEl.href = `mailto:${email}?subject=${encodeURIComponent("Project Brief for Muhammad Hamza Zafar")}&body=${encodeURIComponent(briefText)}`;
     }
   }
 

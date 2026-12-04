@@ -221,10 +221,10 @@ window.AURA_CONFIG = {
     ENABLED: true,
     PROXY_URL: "https://aura-hamza-groq-proxy.hamzazafar-axovion.workers.dev",
     MODEL: "qwen/qwen3.8-27b",
-    TITLE: "AXOVION // PITCHER AI",
-    SUBTITLE: "HAMZA ZAFAR • GROQ LPU CONCIERGE",
+    TITLE: "MUHAMMAD HAMZA ZAFAR",
+    SUBTITLE: "AXOVION.IO • AI STRATEGIST",
     WELCOME_MESSAGE:
-      "Welcome to Hamza's dossier. Tell me what you're looking to build, automate, or ship — I'll show you exactly how Hamza & Axovion.io can execute it faster and cleaner than anyone else.",
+      "Hi! I'm Muhammad Hamza Zafar's AI Strategist at Axovion.io. Tell me what you're looking to build, automate, or ship — and I'll show you how Hamza can execute it faster and cleaner than anyone else.",
     QUICK_PROMPTS: [
       "I have a project to build",
       "What makes Hamza different?",

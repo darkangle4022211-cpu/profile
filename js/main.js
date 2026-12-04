@@ -299,8 +299,8 @@
      -------------------------------------------------------------------------- */
   function hydrateContent() {
     // Document Title & Meta
-    if (cfg.NAME && cfg.BRAND) {
-      document.title = `${cfg.BRAND} — ${cfg.NAME}`;
+    if (cfg.NAME) {
+      document.title = cfg.NAME;
     }
 
     // Preloader and Hero Intro

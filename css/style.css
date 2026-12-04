@@ -1210,7 +1210,7 @@ body.loading-locked {
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
-  padding: clamp(3.5rem, 8vh, 6rem) clamp(1.5rem, 5vw, 4rem) clamp(2.25rem, 4.5vh, 3.5rem);
+  padding: clamp(3.5rem, 8vh, 6rem) clamp(1.5rem, 5vw, 4rem) clamp(6.25rem, 12vh, 8rem);
   box-sizing: border-box;
   z-index: 25;
 }
@@ -2520,5 +2520,9 @@ body.chat-sheet-open {
 
   .aura-chat-input {
     font-size: 16px;
+  }
+
+  .finale-footer {
+    padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
   }
 }

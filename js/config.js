@@ -214,5 +214,24 @@ window.AURA_CONFIG = {
     type: "whatsapp", // "whatsapp" | "email"
     value: "+923228081409",
     email: "hamza.zafar4022211@gmail.com"
+  },
+
+  // AI Pitcher Concierge (Groq via Cloudflare Worker Proxy)
+  CHATBOT: {
+    ENABLED: true,
+    // Deploy worker/groq-proxy.js with `GROQ_API_KEY` set as a Cloudflare secret,
+    // then paste your https://*.workers.dev URL below (never commit raw API keys!).
+    PROXY_URL: "",
+    MODEL: "llama-3.3-70b-versatile",
+    TITLE: "AXOVION // PITCHER AI",
+    SUBTITLE: "HAMZA ZAFAR • GROQ LPU CONCIERGE",
+    WELCOME_MESSAGE:
+      "Welcome to Hamza's dossier. Tell me what you're looking to build, automate, or ship — I'll show you exactly how Hamza & Axovion.io can execute it faster and cleaner than anyone else.",
+    QUICK_PROMPTS: [
+      "I have a project to build",
+      "What makes Hamza different?",
+      "Show me his AI & systems work",
+      "How fast can we launch?"
+    ]
   }
 };

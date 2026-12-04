@@ -25,7 +25,7 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&display=swap"></noscript>
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=32">
+  <link rel="stylesheet" href="css/style.css?v=33">
 </head>
 <body class="loading-locked">
 
@@ -220,6 +220,135 @@
     </footer>
   </main>
 
+  <!-- AURA Pitcher Chatbot Widget (Groq-Powered Project Concierge) -->
+  <div id="aura-chat-root" class="aura-chat-root">
+    <button
+      id="aura-chat-toggle"
+      type="button"
+      class="aura-chat-launcher"
+      aria-expanded="false"
+      aria-controls="aura-chat-panel"
+      aria-label="Open Hamza's AI Project Pitcher"
+    >
+      <span class="chat-launcher-pulse" aria-hidden="true"></span>
+      <span class="chat-launcher-copy">
+        <span class="chat-launcher-kicker">AXOVION AI</span>
+        <span class="chat-launcher-label">Pitch a Project</span>
+      </span>
+      <svg class="chat-launcher-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+    </button>
+
+    <section
+      id="aura-chat-panel"
+      class="aura-chat-panel"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="aura-chat-title"
+      hidden
+    >
+      <header class="aura-chat-header">
+        <div class="chat-header-meta">
+          <div class="chat-header-eyebrow">
+            <span class="chat-status-dot" aria-hidden="true"></span>
+            <span id="aura-chat-subtitle">HAMZA ZAFAR // AI PITCHER</span>
+          </div>
+          <h2 id="aura-chat-title" class="chat-header-title">AXOVION STRATEGIST</h2>
+        </div>
+        <div class="chat-header-actions">
+          <button
+            id="aura-chat-config-btn"
+            type="button"
+            class="chat-icon-btn"
+            aria-expanded="false"
+            aria-controls="aura-chat-settings"
+            aria-label="Configure Groq proxy or local session key"
+            title="Configure Proxy / Key"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+          <button
+            id="aura-chat-reset-btn"
+            type="button"
+            class="chat-icon-btn"
+            aria-label="Reset conversation"
+            title="New Conversation"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+          </button>
+          <button
+            id="aura-chat-close"
+            type="button"
+            class="chat-icon-btn"
+            aria-label="Close chat panel"
+            title="Close (Esc)"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div id="aura-chat-settings" class="aura-chat-settings" hidden>
+        <p class="chat-settings-note">
+          Connect your deployed Cloudflare Worker proxy URL (recommended, keeps Groq secret safe), or enter a Groq key strictly for this browser session.
+        </p>
+        <label class="chat-settings-label" for="aura-proxy-input">CLOUDFLARE WORKER PROXY URL</label>
+        <input id="aura-proxy-input" class="chat-settings-input" type="url" placeholder="https://aura-hamza-groq-proxy.workers.dev" autocomplete="off" spellcheck="false">
+        <label class="chat-settings-label" for="aura-session-key-input">SESSION GROQ KEY (OPTIONAL LOCAL TEST)</label>
+        <input id="aura-session-key-input" class="chat-settings-input" type="password" placeholder="gsk_..." autocomplete="off" spellcheck="false">
+        <div class="chat-settings-actions">
+          <button id="aura-settings-save" type="button" class="chat-settings-save">Apply Connection</button>
+          <button id="aura-settings-clear" type="button" class="chat-settings-clear">Clear</button>
+        </div>
+      </div>
+
+      <div id="aura-chat-messages" class="aura-chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
+        <!-- Dynamically populated chat messages -->
+      </div>
+
+      <div id="aura-chat-prompts" class="aura-chat-prompts" aria-label="Suggested project questions">
+        <!-- Quick prompt pills populated by chatbot.js -->
+      </div>
+
+      <div class="aura-chat-cta-bar">
+        <a id="aura-chat-wa-cta" href="https://wa.me/923228081409" target="_blank" rel="noopener noreferrer" class="chat-cta-link chat-cta-primary">
+          Send Brief via WhatsApp
+        </a>
+        <a id="aura-chat-mail-cta" href="mailto:hamza.zafar4022211@gmail.com" class="chat-cta-link chat-cta-secondary">
+          Email Scope
+        </a>
+      </div>
+
+      <form id="aura-chat-form" class="aura-chat-form" novalidate>
+        <label class="sr-only" for="aura-chat-input">Ask about Hamza or pitch your project</label>
+        <textarea
+          id="aura-chat-input"
+          class="aura-chat-input"
+          rows="1"
+          maxlength="1200"
+          placeholder="Tell me what you want to build..."
+          enterkeyhint="send"
+        ></textarea>
+        <button id="aura-chat-send" type="submit" class="aura-chat-send" aria-label="Send message">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </section>
+  </div>
+
   <!-- Ambient Noir Cursor Follower -->
   <div id="aura-cursor" class="aura-cursor" aria-hidden="true">
     <div class="aura-cursor-dot"></div>
@@ -227,12 +356,14 @@
   </div>
 
   <!-- Optional frames manifest written by tools/make_frames script -->
-  <script src="frames/manifest.js?v=32" onerror="this.onerror=null;"></script>
+  <script src="frames/manifest.js?v=33" onerror="this.onerror=null;"></script>
   <!-- Inline Frame 0 starter poster for instant visual render -->
-  <script src="js/poster.js?v=32" onerror="this.onerror=null;"></script>
+  <script src="js/poster.js?v=33" onerror="this.onerror=null;"></script>
   <!-- Personal Configuration & Content -->
-  <script src="js/config.js?v=32"></script>
+  <script src="js/config.js?v=33"></script>
   <!-- Main Application Logic -->
-  <script src="js/main.js?v=32"></script>
+  <script src="js/main.js?v=33"></script>
+  <!-- Groq-Powered Portfolio Pitcher Chatbot -->
+  <script src="js/chatbot.js?v=33" defer></script>
 </body>
 </html>

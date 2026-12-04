@@ -15,12 +15,6 @@
   const panelEl = document.getElementById("aura-chat-panel");
   const closeBtn = document.getElementById("aura-chat-close");
   const resetBtn = document.getElementById("aura-chat-reset-btn");
-  const configBtn = document.getElementById("aura-chat-config-btn");
-  const settingsEl = document.getElementById("aura-chat-settings");
-  const proxyInputEl = document.getElementById("aura-proxy-input");
-  const sessionKeyInputEl = document.getElementById("aura-session-key-input");
-  const settingsSaveBtn = document.getElementById("aura-settings-save");
-  const settingsClearBtn = document.getElementById("aura-settings-clear");
   const titleEl = document.getElementById("aura-chat-title");
   const subtitleEl = document.getElementById("aura-chat-subtitle");
   const messagesEl = document.getElementById("aura-chat-messages");
@@ -34,8 +28,6 @@
   if (!toggleBtn || !panelEl || !messagesEl || !formEl || !inputEl || !sendBtn) return;
 
   const STORAGE_HISTORY_KEY = "aura_pitcher_history_v1";
-  const STORAGE_PROXY_KEY = "aura_pitcher_proxy_url";
-  const SESSION_GROQ_KEY = "aura_pitcher_session_groq_key";
   const DEFAULT_MODEL = chatCfg.MODEL || "qwen/qwen3.8-27b";
   const ALLOWED_LINK_PREFIXES = [
     "https://wa.me/923228081409",
@@ -79,71 +71,7 @@
   }
 
   function getProxyUrl() {
-    try {
-      const override = localStorage.getItem(STORAGE_PROXY_KEY);
-      if (override && override.trim()) return override.trim();
-    } catch {
-      // Ignore storage errors
-    }
     return typeof chatCfg.PROXY_URL === "string" ? chatCfg.PROXY_URL.trim() : "";
-  }
-
-  function getSessionKey() {
-    try {
-      return (sessionStorage.getItem(SESSION_GROQ_KEY) || "").trim();
-    } catch {
-      return "";
-    }
-  }
-
-  function buildPortfolioKnowledgePrompt() {
-    const projects = (cfg.PROJECTS || [])
-      .map(
-        (p, idx) =>
-          `${idx + 1}. ${p.title} (${p.category}): ${p.description} Stack: ${(p.tech || []).join(", ")}. Live/Repo: ${p.profileUrl}`
-      )
-      .join("\n");
-
-    const experience = (cfg.EXPERIENCE || [])
-      .map((e) => `- ${e.period} | ${e.role} @ ${e.org}: ${(e.points || []).join(" ")}`)
-      .join("\n");
-
-    const skills = Object.entries(cfg.SKILLS || {})
-      .map(([group, items]) => `- ${group}: ${items.join(", ")}`)
-      .join("\n");
-
-    const contact = cfg.CONTACT || {};
-    const waDigits = String(contact.value || "+923228081409").replace(/[^0-9]/g, "");
-    const email = contact.email || "hamza.zafar4022211@gmail.com";
-
-    return `You are the AI Project Pitcher & Deal Strategist for ${cfg.NAME || "Muhammad Hamza Zafar"} (${cfg.ROLE_LINE || "Vibe Coder & AI Engineer // Founder Axovion.io"}, portfolio: https://hamzazafar.is-a.dev/).
-
-IDENTITY RULES:
-- Never introduce yourself as "Aura" or "AURA". Always greet as **Muhammad Hamza Zafar's AI Strategist** at Axovion.io, and refer to him by his real name (**Muhammad Hamza Zafar** / **Hamza**).
-
-MISSION:
-Every person chatting with you is a potential client, founder, hiring manager, or partner. Answer everything they ask about Hamza using ONLY the verified dossier facts below, AND pitch them naturally and persuasively on giving Hamza / Axovion.io their next software, AI, automation, or web project.
-
-VERIFIED DOSSIER FACTS:
-Projects:
-${projects}
-
-Experience:
-${experience}
-
-Technical Skills:
-${skills}
-
-Direct Contact:
-- WhatsApp: https://wa.me/${waDigits} (${contact.value || "+923228081409"})
-- Email: ${email}
-- GitHub: https://github.com/darkangle4022211-cpu
-
-CONVERSION STYLE:
-1. Keep responses punchy (2-4 concise sentences or 2-3 tight bullets).
-2. Connect the visitor's goal to Hamza's shipped projects AND his 4 years in international B2B/B2C client strategy (he delivers products that drive business ROI, not just code).
-3. Always close with a smart scoping question or concrete next step inviting them to message Hamza on WhatsApp (https://wa.me/${waDigits}) or email ${email}.
-4. Never fabricate fake companies, degrees, testimonials, or unverified claims.`;
   }
 
   function isSafeHref(href) {
@@ -342,49 +270,38 @@ CONVERSION STYLE:
 
     return (
       `${angle}\n\n` +
-      `Live Groq inference is waiting for your Cloudflare Worker URL in PROXY_URL (or click the gear icon above to test with a session key). ` +
       `Ready to kick off a build? Tap **Send Brief via WhatsApp** below or email **${email}** directly.`
     );
   }
 
   async function requestGroqCompletion(messagesForApi, onToken, signal) {
     const proxyUrl = getProxyUrl();
-    const sessionKey = getSessionKey();
-
-    let url = "";
-    const headers = { "Content-Type": "application/json" };
-    let payload;
-
-    if (proxyUrl) {
-      url = proxyUrl;
-      payload = {
-        model: DEFAULT_MODEL,
-        messages: messagesForApi.slice(-14),
-        stream: true
-      };
-    } else if (sessionKey) {
-      url = "https://api.groq.com/openai/v1/chat/completions";
-      headers.Authorization = `Bearer ${sessionKey}`;
-      payload = {
-        model: DEFAULT_MODEL,
-        messages: [
-          { role: "system", content: buildPortfolioKnowledgePrompt() },
-          ...messagesForApi.slice(-14)
-        ],
-        temperature: 0.72,
-        max_completion_tokens: 700,
-        stream: true
-      };
-    } else {
+    if (!proxyUrl) {
       return { unconfigured: true, text: buildPitchFallbackReply(messagesForApi[messagesForApi.length - 1]?.content || "") };
     }
 
-    const res = await fetch(url, {
-      method: "POST",
-      headers,
-      body: JSON.stringify(payload),
-      signal
-    });
+    const payload = {
+      model: DEFAULT_MODEL,
+      messages: messagesForApi.slice(-14),
+      stream: true
+    };
+
+    let res = null;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        res = await fetch(proxyUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          signal
+        });
+        break;
+      } catch (err) {
+        if (err && err.name === "AbortError") throw err;
+        if (attempt === 1) throw err;
+        await new Promise((r) => setTimeout(r, 350));
+      }
+    }
 
     if (!res.ok) {
       const errDetail = await res.text().catch(() => "");
@@ -438,11 +355,6 @@ CONVERSION STYLE:
     const text = String(rawText || "").trim();
     if (!text || isStreaming) return;
 
-    if (settingsEl && !settingsEl.hidden) {
-      settingsEl.hidden = true;
-      if (configBtn) configBtn.setAttribute("aria-expanded", "false");
-    }
-
     history.push({ role: "user", content: text });
     saveHistory();
     inputEl.value = "";
@@ -483,7 +395,7 @@ CONVERSION STYLE:
         assistantNode.wrapper.remove();
       } else {
         const msg =
-          "I couldn't reach the Groq strategist right now. You can double-check the Cloudflare Worker URL in the gear menu above, or jump straight to **Send Brief via WhatsApp** below to connect with Hamza directly.";
+          "Connection dipped momentarily. Please retry in a second, or tap **Send Brief via WhatsApp** below to message Muhammad Hamza Zafar directly.";
         renderFormattedText(assistantNode.bubble, msg);
       }
     } finally {
@@ -505,7 +417,6 @@ CONVERSION STYLE:
   function openPanel() {
     panelEl.hidden = false;
     toggleBtn.setAttribute("aria-expanded", "true");
-    syncSettingsFields();
     scrollMessagesToBottom();
     requestAnimationFrame(() => inputEl.focus());
   }
@@ -513,14 +424,7 @@ CONVERSION STYLE:
   function closePanel() {
     panelEl.hidden = true;
     toggleBtn.setAttribute("aria-expanded", "false");
-    if (settingsEl) settingsEl.hidden = true;
-    if (configBtn) configBtn.setAttribute("aria-expanded", "false");
     toggleBtn.focus();
-  }
-
-  function syncSettingsFields() {
-    if (proxyInputEl) proxyInputEl.value = getProxyUrl();
-    if (sessionKeyInputEl) sessionKeyInputEl.value = getSessionKey();
   }
 
   toggleBtn.addEventListener("click", () => {
@@ -542,44 +446,6 @@ CONVERSION STYLE:
     });
   }
 
-  if (configBtn && settingsEl) {
-    configBtn.addEventListener("click", () => {
-      const nextHidden = !settingsEl.hidden;
-      settingsEl.hidden = nextHidden;
-      configBtn.setAttribute("aria-expanded", String(!nextHidden));
-      if (!nextHidden) syncSettingsFields();
-    });
-  }
-
-  if (settingsSaveBtn) {
-    settingsSaveBtn.addEventListener("click", () => {
-      const nextProxy = proxyInputEl ? proxyInputEl.value.trim() : "";
-      const nextKey = sessionKeyInputEl ? sessionKeyInputEl.value.trim() : "";
-      try {
-        if (nextProxy) localStorage.setItem(STORAGE_PROXY_KEY, nextProxy);
-        else localStorage.removeItem(STORAGE_PROXY_KEY);
-        if (nextKey) sessionStorage.setItem(SESSION_GROQ_KEY, nextKey);
-        else sessionStorage.removeItem(SESSION_GROQ_KEY);
-      } catch {
-        // Ignore storage errors
-      }
-      if (settingsEl) settingsEl.hidden = true;
-      if (configBtn) configBtn.setAttribute("aria-expanded", "false");
-    });
-  }
-
-  if (settingsClearBtn) {
-    settingsClearBtn.addEventListener("click", () => {
-      try {
-        localStorage.removeItem(STORAGE_PROXY_KEY);
-        sessionStorage.removeItem(SESSION_GROQ_KEY);
-      } catch {
-        // Ignore storage errors
-      }
-      syncSettingsFields();
-    });
-  }
-
   formEl.addEventListener("submit", (e) => {
     e.preventDefault();
     sendMessage(inputEl.value);
@@ -595,20 +461,15 @@ CONVERSION STYLE:
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !panelEl.hidden) {
-      if (settingsEl && !settingsEl.hidden) {
-        settingsEl.hidden = true;
-        if (configBtn) configBtn.setAttribute("aria-expanded", "false");
-        return;
-      }
       closePanel();
     }
   });
 
-  // Expose minimal read-only debug hook consistent with AURA architecture
+  // Expose minimal read-only debug hook consistent with site architecture
   window.__AURA_CHATBOT__ = {
     open: openPanel,
     close: closePanel,
-    isConfigured: () => Boolean(getProxyUrl() || getSessionKey())
+    isConfigured: () => Boolean(getProxyUrl())
   };
 
   renderAllMessages();

@@ -25,7 +25,7 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&display=swap"></noscript>
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=35">
+  <link rel="stylesheet" href="css/style.css?v=36">
 </head>
 <body class="loading-locked">
 
@@ -220,7 +220,7 @@
     </footer>
   </main>
 
-  <!-- AURA Pitcher Chatbot Widget (Groq-Powered Project Concierge) -->
+  <!-- Pitcher Chatbot Widget (Groq-Powered Project Strategist) -->
   <div id="aura-chat-root" class="aura-chat-root">
     <button
       id="aura-chat-toggle"
@@ -228,16 +228,22 @@
       class="aura-chat-launcher"
       aria-expanded="false"
       aria-controls="aura-chat-panel"
-      aria-label="Open Hamza's AI Project Pitcher"
+      aria-label="Open Muhammad Hamza Zafar's AI Project Strategist"
     >
-      <span class="chat-launcher-pulse" aria-hidden="true"></span>
-      <span class="chat-launcher-copy">
-        <span class="chat-launcher-kicker">AXOVION AI</span>
-        <span class="chat-launcher-label">Pitch a Project</span>
+      <span class="chat-launcher-seal" aria-hidden="true">
+        <span class="chat-launcher-monogram">HZ</span>
+        <span class="chat-launcher-dot"></span>
       </span>
-      <svg class="chat-launcher-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-      </svg>
+      <span class="chat-launcher-copy">
+        <span class="chat-launcher-kicker">AXOVION • AI STRATEGIST</span>
+        <span class="chat-launcher-label">Start a Project</span>
+      </span>
+      <span class="chat-launcher-arrow" aria-hidden="true">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="7" y1="17" x2="17" y2="7"></line>
+          <polyline points="7 7 17 7 17 17"></polyline>
+        </svg>
+      </span>
     </button>
 
     <section
@@ -257,20 +263,6 @@
           <h2 id="aura-chat-title" class="chat-header-title">MUHAMMAD HAMZA ZAFAR</h2>
         </div>
         <div class="chat-header-actions">
-          <button
-            id="aura-chat-config-btn"
-            type="button"
-            class="chat-icon-btn"
-            aria-expanded="false"
-            aria-controls="aura-chat-settings"
-            aria-label="Configure Groq proxy or local session key"
-            title="Configure Proxy / Key"
-          >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="3"></circle>
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-            </svg>
-          </button>
           <button
             id="aura-chat-reset-btn"
             type="button"
@@ -297,20 +289,6 @@
           </button>
         </div>
       </header>
-
-      <div id="aura-chat-settings" class="aura-chat-settings" hidden>
-        <p class="chat-settings-note">
-          Connect your deployed Cloudflare Worker proxy URL (recommended, keeps Groq secret safe), or enter a Groq key strictly for this browser session.
-        </p>
-        <label class="chat-settings-label" for="aura-proxy-input">CLOUDFLARE WORKER PROXY URL</label>
-        <input id="aura-proxy-input" class="chat-settings-input" type="url" placeholder="https://aura-hamza-groq-proxy.workers.dev" autocomplete="off" spellcheck="false">
-        <label class="chat-settings-label" for="aura-session-key-input">SESSION GROQ KEY (OPTIONAL LOCAL TEST)</label>
-        <input id="aura-session-key-input" class="chat-settings-input" type="password" placeholder="gsk_..." autocomplete="off" spellcheck="false">
-        <div class="chat-settings-actions">
-          <button id="aura-settings-save" type="button" class="chat-settings-save">Apply Connection</button>
-          <button id="aura-settings-clear" type="button" class="chat-settings-clear">Clear</button>
-        </div>
-      </div>
 
       <div id="aura-chat-messages" class="aura-chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
         <!-- Dynamically populated chat messages -->
@@ -356,14 +334,14 @@
   </div>
 
   <!-- Optional frames manifest written by tools/make_frames script -->
-  <script src="frames/manifest.js?v=35" onerror="this.onerror=null;"></script>
+  <script src="frames/manifest.js?v=36" onerror="this.onerror=null;"></script>
   <!-- Inline Frame 0 starter poster for instant visual render -->
-  <script src="js/poster.js?v=35" onerror="this.onerror=null;"></script>
+  <script src="js/poster.js?v=36" onerror="this.onerror=null;"></script>
   <!-- Personal Configuration & Content -->
-  <script src="js/config.js?v=35"></script>
+  <script src="js/config.js?v=36"></script>
   <!-- Main Application Logic -->
-  <script src="js/main.js?v=35"></script>
+  <script src="js/main.js?v=36"></script>
   <!-- Groq-Powered Portfolio Pitcher Chatbot -->
-  <script src="js/chatbot.js?v=35" defer></script>
+  <script src="js/chatbot.js?v=36" defer></script>
 </body>
 </html>

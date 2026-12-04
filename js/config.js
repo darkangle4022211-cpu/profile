@@ -219,10 +219,8 @@ window.AURA_CONFIG = {
   // AI Pitcher Concierge (Groq via Cloudflare Worker Proxy)
   CHATBOT: {
     ENABLED: true,
-    // Deploy worker/groq-proxy.js with `GROQ_API_KEY` set as a Cloudflare secret,
-    // then paste your https://*.workers.dev URL below (never commit raw API keys!).
-    PROXY_URL: "",
-    MODEL: "llama-3.3-70b-versatile",
+    PROXY_URL: "https://aura-hamza-groq-proxy.hamzazafar-axovion.workers.dev",
+    MODEL: "qwen/qwen3.8-27b",
     TITLE: "AXOVION // PITCHER AI",
     SUBTITLE: "HAMZA ZAFAR • GROQ LPU CONCIERGE",
     WELCOME_MESSAGE:

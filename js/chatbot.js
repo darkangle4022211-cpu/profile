@@ -36,7 +36,7 @@
   const STORAGE_HISTORY_KEY = "aura_pitcher_history_v1";
   const STORAGE_PROXY_KEY = "aura_pitcher_proxy_url";
   const SESSION_GROQ_KEY = "aura_pitcher_session_groq_key";
-  const DEFAULT_MODEL = chatCfg.MODEL || "llama-3.3-70b-versatile";
+  const DEFAULT_MODEL = chatCfg.MODEL || "qwen/qwen3.8-27b";
   const ALLOWED_LINK_PREFIXES = [
     "https://wa.me/923228081409",
     "mailto:hamza.zafar4022211@gmail.com",
@@ -369,7 +369,7 @@ CONVERSION STYLE:
           ...messagesForApi.slice(-14)
         ],
         temperature: 0.72,
-        max_completion_tokens: 450,
+        max_completion_tokens: 700,
         stream: true
       };
     } else {

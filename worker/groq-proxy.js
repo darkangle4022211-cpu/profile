@@ -15,11 +15,14 @@ const ALLOWED_ORIGINS = new Set([
 ]);
 
 const ALLOWED_MODELS = new Set([
+  "qwen/qwen3.8-27b",
+  "openai/gpt-oss-120b",
+  "openai/gpt-oss-20b",
   "llama-3.3-70b-versatile",
   "llama-3.1-8b-instant"
 ]);
 
-const DEFAULT_MODEL = "llama-3.3-70b-versatile";
+const DEFAULT_MODEL = "qwen/qwen3.8-27b";
 const MAX_MESSAGES = 14;
 const MAX_TOTAL_CHARS = 14000;
 const MAX_MESSAGE_CHARS = 2000;
@@ -165,19 +168,23 @@ export default {
           ...userMessages
         ],
         temperature: 0.72,
-        max_completion_tokens: 450,
+        max_completion_tokens: 700,
+        ...(model.startsWith("openai/gpt-oss") ? { reasoning_effort: "low" } : {}),
         stream
       })
     });
 
     if (!groqResponse.ok) {
       const errText = await groqResponse.text().catch(() => "Upstream error");
+      console.error(JSON.stringify({ event: "groq_upstream_error", status: groqResponse.status, model }));
       return jsonResponse(
         { error: "Groq API request failed", status: groqResponse.status, detail: errText.slice(0, 300) },
         groqResponse.status,
         origin
       );
     }
+
+    console.log(JSON.stringify({ event: "groq_pitch_ok", model, stream, turns: userMessages.length }));
 
     if (stream) {
       return new Response(groqResponse.body, {
